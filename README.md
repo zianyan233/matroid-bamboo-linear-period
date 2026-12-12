@@ -1,5 +1,7 @@
 # Linear-Period Schedules for Matroid Bamboo Trimming
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25135860.svg)](https://doi.org/10.5281/zenodo.25135860)
+
 **Yuanhongde Wang** · [ORCID](https://orcid.org/0009-0002-0915-1481) · Preprint, December 2026
 
 [Paper](paper/main.pdf) · [TeX](paper/main.tex) · [Oracle theorem](lean/OracleGarden.lean) · [Reference implementation](verification/circle.py) · [Verification notes](verification/REVIEW.md)
