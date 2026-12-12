@@ -1,0 +1,30 @@
+[
+  {
+    "inner_shifts": 0,
+    "matroids": 2,
+    "rigid_stalls": 0,
+    "rooted_states": 10,
+    "stage_shifts": 0
+  },
+  {
+    "inner_shifts": 0,
+    "matroids": 5,
+    "rigid_stalls": 0,
+    "rooted_states": 202,
+    "stage_shifts": 8
+  },
+  {
+    "inner_shifts": 6,
+    "matroids": 16,
+    "rigid_stalls": 12,
+    "rooted_states": 4863,
+    "stage_shifts": 498
+  },
+  {
+    "inner_shifts": 144,
+    "matroids": 68,
+    "rigid_stalls": 396,
+    "rooted_states": 109068,
+    "stage_shifts": 13356
+  }
+]

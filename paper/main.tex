@@ -1,0 +1,228 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\usepackage{lmodern}
+\usepackage[a4paper,top=24mm,bottom=24mm,left=27mm,right=27mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153A54}
+\definecolor{accent}{HTML}{14645D}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Linear-Period Schedules for Matroid Bamboo Trimming},pdfauthor={Yuanhongde Wang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sct}[2]{\par\vspace{3pt}{\color{ink}\Large\bfseries #1\quad #2}\par\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\qend}{\hfill\(\square\)}
+\newcommand{\II}{\mathcal I}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\opt}{\operatorname{OPT}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\miss}{\operatorname{miss}}
+\newcommand{\blk}{\operatorname{blk}}
+\newcommand{\refp}{\textcolor{accent}{[1]}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\small\color{ink}%
+Yuanhongde Wang\hfil Matroid bamboo trimming}}%
+\let\@evenhead\@oddhead\def\@oddfoot{\hbox to\textwidth{\small\color{ink}%
+Combinatorial perpetual scheduling\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\raggedbottom
+\begin{document}
+\fontsize{11.6pt}{15.7pt}\selectfont
+\thispagestyle{plain}
+{\small\color{accent}\bfseries PREPRINT \enspace / \enspace VERSION 1.0.0 \hfill 13 December 2026}
+\par\vspace{5pt}
+{\huge\color{ink}\bfseries Linear-Period Schedules for\\[3pt]Matroid Bamboo Trimming}\par
+\vspace{4pt}
+{\large Yuanhongde Wang}\quad
+\href{https://orcid.org/0009-0002-0915-1481}{\small 0009-0002-0915-1481}
+
+\lead{Abstract.} Given an independence oracle for a matroid and a rational growth vector in its independent-set polytope, we construct a periodic trimming schedule whose height is strictly below two. The period is at most \(200n+1\) for \(n\) elements. Preprocessing takes polynomial time in \(n\) and the input bit length; it does not expand a common denominator or require a convex decomposition. This answers Open Problem 1 of Mendoza-Cadena, Merino, Nielsen and Schewior. The construction places integral arcs on a circle and reads the columns in a Fibonacci order. A stalled sequence of single-arc moves supplies a rigid block. Sweeping that block against the recorded sequence exposes a legal move, by a rank argument in the contracted matroid.
+
+\sct{1}{The model and the result}
+Let \(M=(E,\II)\) be a matroid, \(n=|E|\), with rank \(r\). Write \(v(A)=\sum_{i\in A}v_i\). A growth vector \(g\in\mathbb Q_{\ge0}^E\) is promised to be a convex combination of incidence vectors of independent sets. Starting at height zero, every element grows by \(g_i\) each day. We then choose an independent set to cut back to zero. Height is measured \emph{after growth and before cutting}, with the supremum over all days.
+
+\lead{Theorem 1.} \emph{An independence oracle suffices to compute a word of at most \(200n+1\) legal cuts whose infinite repetition has height strictly less than two. The time and storage to construct the whole word are polynomial in \(n\) and the bit length of \(g\).}
+
+This answers \refp, \S5, Open Problem 1. The matroid-intersection construction of \refp\ depends on a common denominator, which can be exponentially large in input length. We ask only for the height guarantee, not prefix discrepancy below one or exact limiting frequencies. Our convention charges growth on a cutting day: after \(d-1\) missed days the height can already be \(dg_i\). Thus the guarantee covers the initial wait and the joins between periods.
+
+The weighted circle theorem of van den Heuvel and Thomassé [2] supplies the relevant existence criterion for packing matroid arcs. We give a bounded augmentation algorithm in a perturbed integral setting. It is this algorithm, rather than a search for a maximum placement, that we use with the independence oracle. Appendix A explains how to recover the general weighted placement problem with binary lengths.
+
+\newpage
+\sct{2}{Reducing service to integral arcs}
+The promise implies \(g(A)\le r(A)\) by averaging. Delete zero rates. The set of unit rates \(U\) belongs to every positive-weight independent set in the decomposition, hence is independent. Cut it daily. For the remaining \(m\) elements use the matroid with independence test \(I\mapsto [U\cup I\in\II]\). Its rank on \(A\) is \(r(A\cup U)-|U|\), so the same rank inequalities hold. This uses only the rates and oracle. If \(m=0\) repeat \(U\); otherwise write \(r\) for the new rank and \(E'\) for the remaining set. Each remaining rate lies in \((0,1)\).
+
+Use \(F_0=0,F_1=1,F_{s+2}=F_{s+1}+F_s\). Choose \(s\) least with \(F_s\ge100m\), so \(F_s<200m\). Set
+\[
+ q=2m+1,\qquad D=qF_s,\qquad
+ \ell_i=\left\lceil \frac{97}{100}F_sg_i\right\rceil,\qquad v_i=q\ell_i+1.
+ \tag{1}
+\]
+For nonempty \(A\subseteq E'\), \(r(A)\ge1\), so
+\[
+ v(A)\le \tfrac{97}{100}D r(A)+(q+1)m<D r(A).
+ \tag{2}
+\]
+Indeed \(3D/100\ge3qm>(q+1)m\). In particular \(0<v_i<D\).
+
+Use the circle \(\ZZ/D\ZZ\), represented by integer slots. A placement of widths \(w_i\) assigns each element an arc of \(w_i\) consecutive slots, possibly wrapping; width zero means an empty arc. Write \(X(j)\) for the set occupying slot \(j\). A placement is legal when all \(X(j)\) are independent. Our first goal is a legal placement of (1). We will read the resulting \(D\) columns at times
+\[
+                    j_t=tqF_{s-1}\pmod D,\qquad t=0,1,2,\ldots.
+ \tag{3}
+\]
+This repeats after \(F_s\) days. Section 5 proves the height guarantee.
+
+\lead{Lemma 2 (one more slot).} \emph{Start with a legal placement of widths \(0\le w_i<D\), and choose a root \(e\). Let \(H\) consist of the positive-width elements together with \(e\). Assume}
+\[
+ \begin{aligned}
+ &w(A)< D r(A) &&(e\in A\subseteq H),\\
+ &D\nmid w(A) &&(\varnothing\ne A\subseteq H\mathbin{\backslash}\{e\}).
+ \end{aligned} \tag{4}
+\]
+\emph{A legal placement with width \(w_e+1\) at \(e\) and the other widths unchanged can be found with polynomial work in \(m,D\), using only independence tests.}
+
+To apply the lemma start empty and fill one element at a time to its target. Strictness in (4) holds whenever the current root still has to grow, even if the target inequalities are non-strict. All nonzero non-root widths are \(1\bmod q\), so no nonempty sum of them is divisible by \(q\mid D\). More generally residues one and two can be mixed, since \(2m<q\).
+
+\newpage
+\sct{3}{The first pass and a stalled block}
+For an occupied arc \(i\), call the next slot \(j\) after its last slot the endpoint. Thus \(i\in X(j-1)\mathbin{\backslash} X(j)\). The endpoint is open if \(X(j)+i\) is independent, where \(+i\) denotes adjoining \(i\). Delaying this arc one slot then preserves legality: the only additions occur at its endpoint. We may instead grow it by one slot if it is the root. For an empty root test insertion in every slot.
+
+\lead{First pass.} Initially all of \(H\) is pending. At every stage grow the root if possible and return. Otherwise delay any pending non-root with open endpoint, and remove it from the pending set. If no move is possible, stop with pending set \(W\ni e\). Keep the placements at stages \(0,\ldots,L\), where \(L=|H|-|W|\). All choices can use fixed index order. Members of \(W\) have not moved, and every element outside \(W\) with positive width has moved exactly once.
+
+Write each recorded placement as \(B(j)\cup O_t(j)\), where \(B(j)\) consists of members of \(W\) and \(O_t(j)\) of the other elements at stage \(t\). The two sets are disjoint. For each slot \(j\), consecutive \(O_t(j)\)'s change by at most one insertion or deletion, and
+\[
+                      O_L(j)=O_0(j-1).                         \tag{5}
+\]
+
+\lead{Stall count.} In any legal placement in which the endpoints of the pending set \(W\) are all blocked and the simultaneous one-slot delay of \(W\) is legal, the number of pending elements at each slot is constant. Indeed the new column \(B(j-1)\cup O(j)\) is independent and lies in the closure of \(B(j)\cup O(j)\): every additional element has its blocked endpoint at \(j\). Here \(O(j)\) denotes the unchanged outside column. Hence
+\[
+                |B(j-1)|+|O(j)|\le |B(j)|+|O(j)|.
+\]
+Cycling gives equality. In our last placement, the simultaneous delay is legal by (5): it produces the first placement translated by one. Thus for some integer \(k\)
+\[
+                   |B(j)|=k,\qquad w(W)=kD,\qquad k<r(W).      \tag{6}
+\]
+The last inequality follows from (4). Moreover no proper subset \(A\subset W\) containing \(e\) can have \(D\mid w(A)\); otherwise \(W\mathbin{\backslash} A\) would violate (4).
+
+\lead{Persistence obstruction.} It is impossible that
+\[
+                r(W\cup O_t(j))=k+|O_t(j)|\quad\text{for all }t,j.
+                                                               \tag{7}
+\]
+Indeed, in the contraction by \(W\), not required to be independent, each \(O_t(j)\) would have nullity \(r(W)-k>0\). Fix a circuit in \(O_0(j)\) of that contraction. No update at \(j\) can remove a member of this circuit while it is present: that deletion preserves rank, whereas (7) forces a unit drop. Thus the circuit survives to \(O_L(j)=O_0(j-1)\). Repeating proves that each of its elements occupies all slots initially, contrary to \(w_i<D\).
+
+\newpage
+\sct{4}{An escape in a bounded sweep}
+If the root is empty at the stall, then \(W=\{e\}\) by (4) and (6), and \(k=0\). Insertion must have failed at each recorded stage and slot, so \(r(W\cup O_t(j))=|O_t(j)|\) everywhere. This contradicts the persistence obstruction. We can therefore assume all members of \(W\) have positive width.
+
+For \(h=0,\ldots,D\) and \(t=0,\ldots,L\), use the placements
+\[
+                X_{h,t}(j)=B(j-h)\cup O_t(j).
+\]
+Call \((h,t)\), \(0\le h<D\), an escape if both \(X_{h,t}\) and \(X_{h+1,t}\) are legal and some member of \(W\) has an open endpoint in \(X_{h,t}\).
+
+\lead{Why an escape exists.} Assume there is none. The placements for \(h=0\) are legal. Suppose those for \(h\) are legal. The placement \(X_{h+1,L}\) is legal by (5), being a translate of \(X_{h,0}\). We go backwards in \(t\). Whenever the two placements at \(h\) and \(h+1\) at the same \(t\) are legal, their corresponding columns have equal closures. In fact the second column lies in the closure of the first, by the absence of an open endpoint, and both are independent of size \(k+|O_t(j)|\).
+
+For the step from \(t\) to \(t-1\), a deletion or no change in a slot preserves independence immediately. An outside insertion preserves independence at \(h\) by hypothesis; equal closures before insertion show that it preserves independence at \(h+1\) too. Thus all placements at \(h+1\) are legal. By induction all are legal and, at each fixed \(t,j\), all the columns have the same closure over the sweep.
+
+Every member of \(W\) visits this slot in some rotation, so \(W\) lies in that closure. Each column in question is a subset of \(W\cup O_t(j)\). Thus its rank \(k+|O_t(j)|\) is exactly \(r(W\cup O_t(j))\), which is (7). This contradiction gives an escape.
+
+\lead{Returning to single moves.} Start at any escape \(X_{h,t}\) with pending set \(W\). Grow \(e\) if possible; otherwise delay an open pending element and remove it from the pending set. Continue as in the first pass. If this were to stop without growing \(e\), the unresolved set \(A\) would be a proper subset of \(W\) containing \(e\), since the first move was possible. The simultaneous delay of \(A\) now gives exactly the legal placement \(X_{h+1,t}\). The stall count gives \(D\mid w(A)\), excluded after (6). This proves Lemma 2.\qend
+
+The argument uses only the usual rank axioms: for example, a circuit in the contraction means a minimal nonempty \(C\) with \(r(W\cup C)<r(W)+|C|\). No explicit contraction, rank or closure computation is needed during the sweep.
+
+\lead{A four-slot stall.} In the rank-two uniform matroid on \(a,b,c\), take the four columns \(ac,bc,b,bc\), writing \(ac\) for \(\{a,c\}\), and grow \(a\). The only possible first delay is \(c\), giving \(ac,bc,bc,b\). Now both \(a,b\) are blocked. Put \(W=\{a,b\}\). Rotating \(W\) once against the last stage gives \(bc,ac,bc,b\); both remain blocked. The same rotation against the initial stage gives \(bc,ac,b,bc\), so \(a\) can grow into the third slot. The resulting placement is \(bc,ac,ab,bc\). The escape uses the earlier outside position, not just the stalled placement.
+\newpage
+\sct{5}{Reading a linear period}
+Let \(b=qF_{s-1}\). The following elementary bound avoids asymptotic estimates for gap lengths, particularly at small indices.
+
+\lead{Lemma 3.} \emph{If \(3\le k\le s\), the \(F_k\) slots \(ib\bmod D\), \(0\le i<F_k\), meet every cyclic interval of \(qF_{s-k+2}\) slots.}
+
+\emph{Proof.} Put \(a=F_{k-1}\), \(c=F_{k-2}\), \(u=qF_{s-k+1}\), \(v=qF_{s-k+2}\). Modulo \(D\) the pair \((ab,cb)\) is either \((u,-v)\) or \((-u,v)\). For \(k=3\) this is \(b\equiv-qF_{s-2}\) and \(b=qF_{s-1}\); in passing to \(k+1\) the pair becomes \((ab+cb,ab)\) and \((u,v)\) becomes \((v-u,u)\). This proves the claim by induction.
+
+In the first orientation, from \(i<c\) go to \(i+a\); otherwise go to \(i-c\). In the second orientation, from \(i<a\) go to \(i+c\); otherwise to \(i-a\). The index remains in \([0,a+c)\) and in each case the forward step is \(u\) or \(v\), both positive and at most \(v\). For any slot \(x\), choose a sample point minimizing the nonnegative residue of \(x-ib\). A residue at least \(v\) could be decreased by such a step. So one sample occurs within the \(v\) consecutive slots ending at \(x\).\qend
+
+\lead{An integral envelope.} For all \(k\ge3\) and \(a\ge0\),
+\[
+          50 F_{k+1}(F_{a+2}-1)<97 F_{k+a}.                    \tag{8}
+\]
+For \(k=3,4\) and \(a=0,1,2,3\) this follows by substitution. For those two \(k\)'s we can drop the subtraction for \(a\ge4\): at \(a=4,5\) the respective pairs of comparisons are \(1200<1261,\ 1950<2037\) and \(2000<2037,\ 3250<3298\). The stronger inequality propagates by adding consecutive inequalities in \(a\). Now add consecutive instances of (8) in \(k\) to conclude.
+
+\lead{Height.} For rate \(g_i\in(0,1)\), put \(d=\lceil2/g_i\rceil-1\), so \(d\ge2\) and \(d g_i<2\le(d+1)g_i\). Choose the largest \(k\le s\) with \(F_k\le d\); then \(k\ge3\). If \(k=s\), \(\ell_i\ge1=F_{s-k+2}\). Otherwise \(d+1\le F_{k+1}\), and (8) gives
+\[
+    F_{s-k+2}-1 < \frac{97F_s}{50F_{k+1}}
+             \le \frac{97}{100} F_s g_i .
+\]
+Hence \(\ell_i\ge F_{s-k+2}\) in both cases. The \(v_i\)-slot arc of \(i\) meets every translate of the samples of Lemma 3. Any \(d\) successive days include such a translate; thus even the first cut occurs by day \(d\). Height is at most \(d g_i<2\) for that element. The finite maximum is strictly below two.
+
+\newpage
+\sct{6}{Oracle complexity and verification}
+Both passes in Lemma 2 take at most \(m+1\) scans. A scan needs at most \(mD\) independence queries: test every possible insertion into each column. Given the first recorded pass, all pairs of charts for the escape search can be batched at once using at most
+\[
+                   D(m+1)D(m+2)
+\]
+queries. For each rotation and recorded stage, check both columns in each slot and all possible one-element insertions into the first. Test the endpoint condition from the placement. This does not require testing for membership in the span of an unknown set. Any extra tests may simply be ignored, and all ties may be settled in lexicographic order.
+
+There are at most \(mD\) additions. With \(D=(2m+1)F_s<(2m+1)200m\), the total query bound is
+\[
+  W(m,D)=mD\big(2(m+1)mD+D^2(m+1)(m+2)\big).                 \tag{9}
+\]
+Equation (9) counts the construction protocol, not the optional assertions and rechecks in the reference implementation. Placement tables, shifts, scans and cyclic arithmetic are polynomial in \(m,D\). Values in (1) use integer multiplication and ceiling division with polynomially many bits. The possibly large analysis parameter \(d\) of Section 5 is never expanded. After preprocessing, a cyclic pointer to the list gives the next cut. This proves Theorem 1.\qend
+
+\lead{Formal scope.} The accompanying Lean development uses finite-set rank axioms. The proof of \texttt{Bamboo.oracle\_garden} takes the growth vector as a parameter. It supplies one protocol for all matroids satisfying the promise, bounded by \(W(n,(2n+1)200n)\), with a finite word of period at most \(200n+1\). Its repeated schedule has a single strict upper bound below two for all days and elements. The protocol rules charge every query in a batch and require the continuation to work for every compatible oracle. Real rates are allowed in this query theorem. The turn convention there is reversed by reflecting the circle and also replacing the sampled stride by its negative.
+
+The formalization is a proof of the quantitative query and calendar statements, not machine code or a bit-complexity semantics. Uniform polynomial computation for rational inputs is justified by the explicit loops above. The proof does not require a membership or decomposition algorithm for the independent-set polytope. Appendix A is a separate algorithmic consequence; its scaling and weight compression are not used in Theorem 1 and are not claimed as formalized.
+
+\lead{Independent checks.} The exact tests include all 91 labelled matroids of orders one through four, every admissible rooted placement up to simultaneous rotation on circles of one through four slots (114,143 cases, including 408 stalls), and independent checks of generated cuts and pre-cut heights. Direct and event-based sweeps are compared on the small cases. These tests supplement, rather than replace, the general proof.
+
+\newpage
+\sct{A}{Weighted packing on a binary circle}
+We record a consequence for the placement problem itself. This section does not improve the existence criterion of [2]; it gives an algorithm for obtaining the starts.
+
+\lead{Proposition 4.} \emph{Given integer \(D>0\), integer widths \(v_i\ge0\) with \(v(A)\le D r(A)\) for all \(A\), and an independence oracle, one can compute legal starts modulo \(D\) in time polynomial in \(m\) and \(\log(2D)\).}
+
+Here \(m\) counts all elements, including any with width zero. The empty instance is immediate. There are three changes to a direct use of Lemma 2.
+
+\lead{1. Skipping rotations.} On a circle of length \(L\), let the starts before the first pass be \(a_i\), with current widths \(w_i\). An empty root can be tested at zero and all start and end slots, since the column is constant between these events. In the rigid sweep we must avoid \(L\) iterations. Consider the conceptual scan by increasing \(h\), and within each rotation by decreasing recorded stage \(t\). At the first open endpoint of the rigid block, both charts are legal by the same backward induction as in Section 4: to reach stage \(t\) only the previous rotations and the larger stage indices of this rotation have been used. Thus we need only find the first open endpoint.
+
+At fixed \(t\), the occupancy by \(W\) at the endpoint of \(i\in W\) does not change as \(h\) advances. Each positive-width outside arc \(j\) starts at \(a_j+\delta\), with \(\delta\in\{0,1\}\). Its membership at this endpoint can change only at
+\[
+              h=a_j+\delta+d-a_i-w_i\pmod L,
+       \qquad d\in\{0,w_j\}.
+\]
+Take the union of these events over all \(i,j,\delta,d\), include zero, and sort. All tests of openness are constant on the half-open integer ranges between successive events; testing their first slots suffices. This is polynomial in \(m\) per addition using \(O(\log(2L))\)-bit coordinates.
+
+\lead{2. Growing by scales.} Use \(q=2m+1\) and circle lengths \(L=q,2q,4q,\ldots\). At length \(L\) target
+\[
+ u_i(L)=\max\left(0,1+q\left\lfloor\frac{Lv_i/D-q-1}{q}\right\rfloor\right).
+\]
+At the first length every target is zero. Always \(u_i(L)\le Lv_i/D\), the targets are shorter than the circle, and the deficit \(Lv_i/D-u_i(L)\) is less than \(2q\). When the target is positive its deficit is at least \(q\). These facts follow from rounding down to residue one after subtracting \(q\); a zero target implies \(Lv_i/D<q+1\).
+
+\newpage
+Double old starts and widths at each new length. Each old column is thereby repeated twice. The new target is at least twice the old: for a positive old target the doubled deficit is at least \(2q\), and for zero this is immediate. The increase needed per row is less than \(4q\). The targets obey the rank inequalities by comparison with \((L/D)v\). Grow one element fully at a time. All positive non-root widths have residue one or two, so Lemma 2 applies.
+
+\lead{3. Returning to \(D\).} Stop at the first \(L>2mqD\). Regard integral arcs as half-open real arcs; each unit cell has its slot's column. Sample \(D\) equally spaced points with a common offset chosen uniformly in \([0,L/D)\). For element \(i\) the sample count has mean \(Du_i(L)/L\), and is its floor or ceiling by counting successive integers in an interval. It is at most \(v_i\). The expected total deficit in the counts is less than \(2mqD/L<1\), so some offset has no deficit. An offset can be obtained deterministically by testing zero and the endpoints reduced modulo \(L/D\); the entire outcome is constant on each half-open offset cell. For offset \(z/D\), compute the first index of an unwrapped arc starting at \(a_i\) as \(\lceil(Da_i-z)/L\rceil\), and similarly at its end. Reduce the starting index modulo \(D\); the sample counts give the exact required lengths. No \(D\)-step enumeration is used. This proves Proposition 4.\qend
+
+\lead{Strongly polynomial variant.} Compress the vector \((D,v_1,\ldots,v_m)\), by the Frank--Tardos algorithm [3,4], preserving the signs of all integer linear forms of coefficient \(\ell_1\)-norm at most \(10(m+1)^2\). This takes strongly polynomial time; the compressed integers have bit lengths polynomial in \(m\). Positivity of the circumference, nonnegativity, and every rank inequality are preserved. Apply Proposition 4 to the compressed integers.
+
+Record the order, including ties, of all starts, reduced ends and the marks zero and circumference. Also record the wrap bit \(b_i\) in reducing each end. For the original parameters, use unknown starts \(x_i\), an anchor \(x_0=0\) (elements numbered from one), and marked expressions
+\[
+                  x_i,\quad x_i+v_i-b_iD,\quad 0,\quad D .
+\]
+Impose all the recorded weak inequalities, in both directions for ties. These are difference constraints on \(m+1\) variables, treating the last two marks as anchored. Each edge bound is an integral linear form of coefficient norm at most four in the original parameters. Thus every simple cycle has the same weight sign as for the compressed problem. No negative cycle exists, so integral shortest-path potentials, translated to anchor zero, recover the starts.
+
+\newpage
+Every positive interval between successive distinct new marks corresponds to an old positive interval with exactly the same covering set: old ties cannot split, and merging consecutive events forgets only the intervening columns. More explicitly, on \([0,D)\) a nonwrapping arc occupies \([x_i,y_i)\) and a wrapping arc occupies \([x_i,D)\cup[0,y_i)\), where \(y_i=x_i+v_i-b_iD\). These formulas hold even when a mark equals \(0\) or \(D\); zero and full widths remain zero and full. At every surviving interval, including its left endpoint, each of the comparisons is the same as on the corresponding old interval. Returning \(x_i\bmod D\) therefore gives a legal placement. The shortest-path and comparison work is strongly polynomial. This variant relies on the cited compression algorithm; the supplied implementation uses binary scaling directly and separately tests the order-recovery step.
+
+\sct{}{References}
+{\small
+[1] Mirabel Mendoza-Cadena, Arturo Merino, Mads Anker Nielsen and Kevin Schewior. \emph{Combinatorial Perpetual Scheduling: Existence and Computation of Low-Height Schedules}. ICALP 2026, LIPIcs 374, 142:1--142:23. \href{https://doi.org/10.4230/LIPIcs.ICALP.2026.142}{doi:10.4230/LIPIcs.ICALP.2026.142}, \S5, Open Problem 1, p.~142:21. Full version: \href{https://arxiv.org/abs/2602.11826v2}{arXiv:2602.11826v2}, Open Problem 6.1.\par
+[2] Jan van den Heuvel and Stéphan Thomassé. \emph{Cyclic Orderings and Cyclic Arboricity of Matroids}. \href{https://arxiv.org/abs/0912.2929}{arXiv:0912.2929}, Theorem 2.1.\par
+[3] András Frank and Éva Tardos. An application of simultaneous Diophantine approximation in combinatorial optimization. \emph{Combinatorica} 7 (1987), 49--65.\par
+[4] Michael Etscheid, Stefan Kratsch, Matthias Mnich and Heiko Röglin. \emph{Polynomial Kernels for Weighted Problems}. \href{https://arxiv.org/abs/1507.03439}{arXiv:1507.03439}, Theorem 1 and the following discussion.\par}
+\vspace{5pt}
+{\footnotesize\color{ink}AI assistance was used in developing the arguments, formal proofs, checks and exposition. This is a preprint, not a peer-reviewed publication.\par}
+\end{document}

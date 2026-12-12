@@ -1,0 +1,13 @@
+{
+  "title": "Linear-Period Schedules for Matroid Bamboo Trimming",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "date": "2026-12-13",
+  "abstract": "A polynomial-time independence-oracle algorithm computes a legal period of at most 200n+1 and height strictly below two for promised rational matroid bamboo instances. This answers ICALP 2026 article 142, section 5, Open Problem 1.",
+  "description": "A polynomial-time independence-oracle algorithm computes a legal period of at most 200n+1 and height strictly below two for promised rational matroid bamboo instances. This answers ICALP 2026 article 142, section 5, Open Problem 1.",
+  "type": "preprint",
+  "status": "preprint",
+  "pdf": "paper/main.pdf",
+  "latex": "paper/main.tex"
+}

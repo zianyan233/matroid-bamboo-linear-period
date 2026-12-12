@@ -1,0 +1,39 @@
+{
+  "status": "SOLVED",
+  "headline": "Matroid bamboo trimming admits a height strictly below two with a linear period in polynomial time.",
+  "source": "10.4230/LIPIcs.ICALP.2026.142 §5 Open Problem 1",
+  "theorems": [
+    "Bamboo.oracle_garden",
+    "Bamboo.Rank.garden",
+    "Bamboo.up_all",
+    "Bamboo.probe",
+    "Bamboo.Rank.sweep",
+    "Bamboo.envelope"
+  ],
+  "lean_files": [
+    "lean/RankOracle.lean",
+    "lean/Propagation.lean",
+    "lean/Sweep.lean",
+    "lean/Slots.lean",
+    "lean/Greedy.lean",
+    "lean/Trail.lean",
+    "lean/Connect.lean",
+    "lean/Augment.lean",
+    "lean/Stage.lean",
+    "lean/Circle.lean",
+    "lean/FibStep.lean",
+    "lean/Heights.lean",
+    "lean/Service.lean",
+    "lean/Restricted.lean",
+    "lean/Garden.lean",
+    "lean/Protocol.lean",
+    "lean/Rescue.lean",
+    "lean/Budget.lean",
+    "lean/Routing.lean",
+    "lean/OracleGarden.lean",
+    "lean/Harvest.lean"
+  ],
+  "verify_cmd": "bash verification/python.sh && (cd lean && lake build Harvest && lake env lean Harvest.lean | diff -u ../verification/axioms.txt -)",
+  "formal_scope": "Explicit polynomial bound for independence oracle queries, legal finite word of period at most 200n+1 and uniform pre-cut height strictly below two. Bit complexity for rational inputs and the independent appendix are proved in prose.",
+  "reports": 103
+}

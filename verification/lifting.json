@@ -1,0 +1,12 @@
+{
+  "jump": {
+    "pairs": 231,
+    "positions": 196347
+  },
+  "transport": {
+    "collapsed_charts": 4800,
+    "nonradial": 125,
+    "roundtrips": 73904,
+    "starts_at_D": 1
+  }
+}

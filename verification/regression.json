@@ -1,0 +1,24 @@
+{
+  "linear": {
+    "daily_checks": 20766,
+    "linear": 35,
+    "max_input_bits": 58
+  },
+  "primary": {
+    "increments": 68873,
+    "instances": 5,
+    "period_slots": 1599
+  },
+  "scaled": {
+    "charts_checked": 193,
+    "increments": 271513,
+    "inner_shifts": 29,
+    "max_turn": 2944,
+    "rigid_stalls": 36,
+    "stage_shifts": 141137,
+    "stages": 7704
+  },
+  "uniform": {
+    "all_uniform": 1270
+  }
+}
